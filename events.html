@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Browse Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="events-page">
+
+    <header class="events-header">
+        <h2>EventHub</h2>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="events.html">Browse Events</a>
+            <a href="student-dashboard.html#registrations">My Registrations</a>
+            <a href="student-dashboard.html#certificates">Certificates</a>
+            <a href="student-dashboard.html#notifications">Notifications</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="events-container">
+
+        <section class="events-welcome">
+            <h1>Discover College Events ✨</h1>
+            <p>Explore exciting events, showcase your talents and create memories!</p>
+        </section>
+
+        <section class="event-search">
+            <input type="text" id="eventSearch"
+                placeholder="Search events by name...">
+
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="technical">Technical</option>
+                <option value="cultural">Cultural</option>
+                <option value="sports">Sports</option>
+            </select>
+        </section>
+
+        <section class="events-list">
+
+            <div class="event-item" data-category="technical">
+                <div class="event-image technical-image">💻</div>
+                <div class="event-info">
+                    <span class="event-category">Technical</span>
+                    <h2>Code Carnival</h2>
+                    <p>A fun coding competition to test your programming skills.</p>
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> College Campus</p>
+                    <button type="button" class="event-view-btn">View Details</button>
+                </div>
+            </div>
+
+            <div class="event-item" data-category="cultural">
+                <div class="event-image cultural-image">🎤</div>
+                <div class="event-info">
+                    <span class="event-category">Cultural</span>
+                    <h2>Melody Fest</h2>
+                    <p>Celebrate music, dance and creativity with your friends.</p>
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> College Auditorium</p>
+                    <button type="button" class="event-view-btn">View Details</button>
+                </div>
+            </div>
+
+            <div class="event-item" data-category="sports">
+                <div class="event-image sports-image">🏆</div>
+                <div class="event-info">
+                    <span class="event-category">Sports</span>
+                    <h2>Champions League</h2>
+                    <p>Participate in exciting sports competitions and win prizes.</p>
+                    <p><strong>Date:</strong> To be announced</p>
+                    <p><strong>Venue:</strong> College Sports Ground</p>
+                    <button type="button" class="event-view-btn">View Details</button>
+                </div>
+            </div>
+
+        </section>
+
+        <p id="noEvents" class="no-events" style="display: none;">
+            No events found. Try another search!
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

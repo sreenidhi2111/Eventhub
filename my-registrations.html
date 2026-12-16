@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - My Registrations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="my-registrations-page">
+
+    <header class="my-reg-header">
+        <h2>EventHub</h2>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="events.html">Browse Events</a>
+            <a href="my-registrations.html">My Registrations</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="my-reg-container">
+
+        <section class="my-reg-welcome">
+            <h1>My Registrations 💜</h1>
+            <p>Keep track of the events you have registered for.</p>
+        </section>
+
+        <section class="my-reg-summary">
+            <div class="my-reg-stat">
+                <h3>Total Registrations</h3>
+                <p id="totalRegistrations">0</p>
+            </div>
+        </section>
+
+        <section class="my-reg-list">
+            <h2>Registered Events</h2>
+
+            <div id="registrationsList">
+                <p class="empty-message">
+                    You haven't registered for any events yet.
+                    Explore events and register to see them here!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-dashboard">
+
+    <header class="admin-header">
+        <h2>EventHub</h2>
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="#events">Manage Events</a>
+            <a href="#registrations">Registrations</a>
+            <a href="#organisers">Organisers</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h1>Welcome, Admin! 💜</h1>
+            <p>Manage college events and keep everything organised.</p>
+        </section>
+
+        <section class="admin-stats">
+            <div class="admin-card">
+                <h3>Total Events</h3>
+                <p>0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Registered Students</h3>
+                <p>0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Organisers</h3>
+                <p>0</p>
+            </div>
+        </section>
+
+        <section class="admin-section" id="events">
+            <h2>Manage Events</h2>
+            <p>Create, update and delete college events.</p>
+            <button type="button">+ Add New Event</button>
+        </section>
+
+        <section class="admin-section" id="registrations">
+            <h2>Student Registrations</h2>
+            <p>View the students registered for different events.</p>
+            <button type="button">View Registrations</button>
+        </section>
+
+        <section class="admin-section" id="organisers">
+            <h2>Manage Organisers</h2>
+            <p>Create organiser accounts and manage their access.</p>
+            <button type="button">+ Create Organiser Account</button>
+        </section>
+
+    </main>
+
+</body>
+</html>

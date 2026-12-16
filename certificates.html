@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - My Certificates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="certificates-page">
+
+    <header class="certificates-header">
+        <h2>EventHub</h2>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="events.html">Browse Events</a>
+            <a href="my-registrations.html">My Registrations</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="certificates-container">
+
+        <section class="certificates-welcome">
+            <h1>My Certificates 🎓</h1>
+            <p>Your achievements deserve to be celebrated!</p>
+        </section>
+
+        <section class="certificate-summary">
+            <div class="certificate-stat">
+                <h3>Total Certificates</h3>
+                <p id="totalCertificates">0</p>
+            </div>
+        </section>
+
+        <section class="certificate-list">
+            <h2>My Achievements</h2>
+
+            <div id="certificatesList">
+                <p class="certificate-empty">
+                    No certificates available yet.
+                    Attend an event and get your certificate here!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Event Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="event-details-page">
+
+    <header class="details-header">
+        <h2>EventHub</h2>
+
+        <nav>
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="events.html">Browse Events</a>
+            <a href="student-dashboard.html#registrations">My Registrations</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="details-container">
+
+        <section class="details-banner">
+            <span>TECHNICAL EVENT</span>
+            <h1>Code Carnival 💻</h1>
+            <p>Challenge yourself, showcase your coding skills and compete with talented students!</p>
+        </section>
+
+        <section class="details-card">
+
+            <h2>Event Information</h2>
+
+            <div class="details-info">
+                <p><strong>Event Date:</strong> To be announced</p>
+                <p><strong>Event Time:</strong> To be announced</p>
+                <p><strong>Venue:</strong> College Campus</p>
+                <p><strong>Category:</strong> Technical</p>
+                <p><strong>Organised By:</strong> EventHub Team</p>
+            </div>
+
+            <div class="details-description">
+                <h3>About This Event</h3>
+                <p>
+                    Code Carnival is an exciting technical event where students
+                    can demonstrate their programming knowledge, solve coding
+                    challenges and learn new skills.
+                </p>
+            </div>
+
+            <div class="registration-area">
+                <h3>Ready to Participate?</h3>
+                <p>Register now and become part of this exciting event!</p>
+
+                <button type="button" id="registerEventBtn">
+                    Register for Event
+                </button>
+
+                <p id="registrationMessage"></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+// EVENTHUB - AUTOMATIC CERTIFICATE GENERATION
+
+const certificatesList = document.getElementById("certificatesList");
+const totalCertificates = document.getElementById("totalCertificates");
+
+if (certificatesList && totalCertificates) {
+    const attendanceStatus = localStorage.getItem(
+        "eventhub_attendance_code-carnival"
+    );
+
+    if (attendanceStatus === "Present") {
+        totalCertificates.textContent = "1";
+
+        certificatesList.innerHTML = `
+            <div class="certificate-card">
+                <h3>Code Carnival</h3>
+                <p>Congratulations! You successfully attended this event.</p>
+                <span class="registration-status">Eligible for Certificate</span>
+                <br><br>
+                <button id="downloadCertificateBtn" class="primary-btn">
+                    Download Certificate
+                </button>
+            </div>
+        `;
+
+        document.getElementById("downloadCertificateBtn")
+            .addEventListener("click", function () {
+
+                const certificateWindow = window.open("", "_blank");
+
+                if (!certificateWindow) {
+                    alert("Please allow pop-ups to download your certificate.");
+                    return;
+                }
+
+                certificateWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>EventHub Certificate</title>
+                        <style>
+                            body {
+                                font-family: Georgia, serif;
+                                text-align: center;
+                                padding: 60px 25px;
+                                background: #f8f5ff;
+                            }
+                            .certificate {
+                                background: white;
+                                border: 8px double #8061bc;
+                                padding: 55px 25px;
+                                max-width: 800px;
+                                margin: auto;
+                            }
+                            h1 { color: #604394; font-size: 38px; }
+                            h2 { color: #8061bc; }
+                            p { font-size: 19px; line-height: 1.7; }
+                            @media print {
+                                button { display: none; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="certificate">
+                            <h1>EVENTHUB</h1>
+                            <h2>Certificate of Participation</h2>
+                            <p>This certificate is proudly presented to</p>
+                            <h2>Demo Student</h2>
+                            <p>For successfully participating in</p>
+                            <h2>Code Carnival</h2>
+                            <p>We appreciate your participation!</p>
+                        </div>
+                        <br>
+                        <button onclick="window.print()">Print / Save as PDF</button>
+                    </body>
+                    </html>
+                `);
+
+                certificateWindow.document.close();
+            });
+
+    } else {
+        totalCertificates.textContent = "0";
+
+        certificatesList.innerHTML = `
+            <p>You don't have any certificates yet.
+            Attend an event to become eligible!</p>
+        `;
+    }
+}

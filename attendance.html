@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="attendance-page">
+
+    <header class="attendance-header">
+        <h2>EventHub</h2>
+
+        <nav>
+            <a href="organiser-dashboard.html">Dashboard</a>
+            <a href="organiser-dashboard.html#my-events">My Events</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="attendance-container">
+
+        <section class="attendance-welcome">
+            <h1>Attendance Management 📋</h1>
+            <p>Mark attendance and keep track of event participants.</p>
+        </section>
+
+        <section class="attendance-card">
+
+            <h2>Select Event</h2>
+
+            <select id="attendanceEvent">
+                <option value="">-- Select an Event --</option>
+                <option value="code-carnival">Code Carnival</option>
+            </select>
+
+            <h2 class="student-heading">Registered Students</h2>
+
+            <div id="attendanceStudentList">
+                <p class="attendance-empty">
+                    Select an event to view registered students.
+                </p>
+            </div>
+
+            <button type="button" id="saveAttendanceBtn">
+                Save Attendance
+            </button>
+
+            <p id="attendanceMessage"></p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

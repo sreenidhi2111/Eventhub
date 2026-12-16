@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | EventHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+    <div class="register-container">
+
+        <h1 class="register-logo">EventHub</h1>
+
+        <h2>Student Registration</h2>
+
+        <p class="register-subtitle">
+            Register using your college credentials
+        </p>
+
+        <form id="registerForm">
+
+            <input type="text" placeholder="Full Name"
+                   id="fullName" required>
+
+            <input type="text" placeholder="Student ID / Roll Number"
+                   id="studentId" required>
+
+            <input type="text" placeholder="College Name"
+                   id="collegeName" required>
+
+            <input type="text" placeholder="College Code"
+                   id="collegeCode" required>
+
+            <input type="email" placeholder="Student Email"
+                   id="studentEmail" required>
+
+            <select id="branch" required>
+                <option value="">Select Branch</option>
+                <option value="CSE">Computer Science Engineering (CSE)</option>
+                <option value="ECE">Electronics and Communication (ECE)</option>
+                <option value="EEE">Electrical and Electronics (EEE)</option>
+                <option value="IT">Information Technology (IT)</option>
+                <option value="MECH">Mechanical Engineering</option>
+                <option value="CIVIL">Civil Engineering</option>
+                <option value="AIML">Artificial Intelligence and ML</option>
+                <option value="DS">Data Science</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select id="year" required>
+                <option value="">Select Academic Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+
+            <input type="password" placeholder="Create Password"
+                   id="newPassword" minlength="8" required>
+
+              <input type="password"
+                     placeholder="Confirm Password"
+                     id="confirmPassword"
+                     minlength="8"
+                     required>
+
+            <button type="submit" class="register-submit">
+                Register
+            </button>
+
+        </form>
+
+        <p class="register-login">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="register-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
