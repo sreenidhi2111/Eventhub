@@ -380,5 +380,9 @@ if (certificatesList && totalCertificates) {
         `;
     }
 }
+// EVENTHUB - VIEW EVENT DETAILS
 
+function viewEvent(eventId) {
+    window.location.href = "event-details.html?event=" + eventId;
+}
 

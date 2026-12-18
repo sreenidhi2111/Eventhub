@@ -14,11 +14,12 @@
         <h2>EventHub</h2>
 
         <nav>
-            <a href="student-dashboard.html">Dashboard</a>
-            <a href="events.html">Browse Events</a>
-            <a href="student-dashboard.html#registrations">My Registrations</a>
-            <a href="login.html">Logout</a>
-        </nav>
+    <a href="index.html">Home</a>
+    <a href="student-dashboard.html">Dashboard</a>
+    <a href="events.html">Browse Events</a>
+    <a href="student-dashboard.html#registrations">My Registrations</a>
+    <a href="login.html">Logout</a>
+</nav>
     </header>
 
     <main class="details-container">
@@ -69,94 +70,3 @@
 
 </body>
 </html>
-
-// EVENTHUB - AUTOMATIC CERTIFICATE GENERATION
-
-const certificatesList = document.getElementById("certificatesList");
-const totalCertificates = document.getElementById("totalCertificates");
-
-if (certificatesList && totalCertificates) {
-    const attendanceStatus = localStorage.getItem(
-        "eventhub_attendance_code-carnival"
-    );
-
-    if (attendanceStatus === "Present") {
-        totalCertificates.textContent = "1";
-
-        certificatesList.innerHTML = `
-            <div class="certificate-card">
-                <h3>Code Carnival</h3>
-                <p>Congratulations! You successfully attended this event.</p>
-                <span class="registration-status">Eligible for Certificate</span>
-                <br><br>
-                <button id="downloadCertificateBtn" class="primary-btn">
-                    Download Certificate
-                </button>
-            </div>
-        `;
-
-        document.getElementById("downloadCertificateBtn")
-            .addEventListener("click", function () {
-
-                const certificateWindow = window.open("", "_blank");
-
-                if (!certificateWindow) {
-                    alert("Please allow pop-ups to download your certificate.");
-                    return;
-                }
-
-                certificateWindow.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>EventHub Certificate</title>
-                        <style>
-                            body {
-                                font-family: Georgia, serif;
-                                text-align: center;
-                                padding: 60px 25px;
-                                background: #f8f5ff;
-                            }
-                            .certificate {
-                                background: white;
-                                border: 8px double #8061bc;
-                                padding: 55px 25px;
-                                max-width: 800px;
-                                margin: auto;
-                            }
-                            h1 { color: #604394; font-size: 38px; }
-                            h2 { color: #8061bc; }
-                            p { font-size: 19px; line-height: 1.7; }
-                            @media print {
-                                button { display: none; }
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="certificate">
-                            <h1>EVENTHUB</h1>
-                            <h2>Certificate of Participation</h2>
-                            <p>This certificate is proudly presented to</p>
-                            <h2>Demo Student</h2>
-                            <p>For successfully participating in</p>
-                            <h2>Code Carnival</h2>
-                            <p>We appreciate your participation!</p>
-                        </div>
-                        <br>
-                        <button onclick="window.print()">Print / Save as PDF</button>
-                    </body>
-                    </html>
-                `);
-
-                certificateWindow.document.close();
-            });
-
-    } else {
-        totalCertificates.textContent = "0";
-
-        certificatesList.innerHTML = `
-            <p>You don't have any certificates yet.
-            Attend an event to become eligible!</p>
-        `;
-    }
-}
